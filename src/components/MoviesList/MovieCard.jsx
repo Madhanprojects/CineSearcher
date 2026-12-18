@@ -1,12 +1,15 @@
 import { fetchMovieDetails } from "apis/movieDetails";
 import { Typography, Button } from "neetoui";
+import { useStoreHistory } from "stores/useStoreHistory";
 
 console.log("in the Movie Card file");
 export const MovieCard = ({ setOpenDetails, movie }) => {
+  const setMoviesHistory = useStoreHistory(store => store.setMoviesHistory);
   const handleOnClick = async movie => {
     console.log("Inside MovieCard", movie);
     const movieid = await fetchMovieDetails(movie.Title);
     setOpenDetails(movieid);
+    setMoviesHistory(movieid);
   };
 
   return (

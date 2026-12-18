@@ -26,3 +26,16 @@ code {
 .neetix-modal {
   --neeto-ui-modal-wrapper-padding: 16px;
 }
+
+.history-item {
+  box-sizing: border-box;
+  text-content: cover;
+  height: 20px;
+  padding: 10px;
+  font-weight: 700;
+  width: 100%;
+  margin: 10px;
+  border-radius: 8px;
+  color: black;
+  background-color: #E4E4F8;
+}
