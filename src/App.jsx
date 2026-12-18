@@ -1,10 +1,10 @@
-import { SearchBar } from "components/SearchBar";
+import { MoviesList } from "components/MoviesList";
 import { BrowserRouter, Route, Switch } from "react-router-dom";
 
 const App = () => (
   <BrowserRouter>
     <Switch>
-      <Route component={SearchBar} path="/" />
+      <Route component={MoviesList} path="/" />
     </Switch>
   </BrowserRouter>
 );
