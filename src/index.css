@@ -18,6 +18,7 @@ code {
     monospace;
 }
 
-.moviesListDiv {
-  margin: 20px;
+.view-button {
+  background-color: #f5f5f5;
+  color: #4a90e2;
 }
