@@ -22,3 +22,7 @@ code {
   background-color: #f5f5f5;
   color: #4a90e2;
 }
+
+.neetix-modal {
+  --neeto-ui-modal-wrapper-padding: 16px;
+}
