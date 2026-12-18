@@ -1,0 +1,23 @@
+import { Search } from "neetoicons";
+import { Input } from "neetoui";
+import { useStoreMovies } from "stores/useStoreMovies";
+
+console.log("in the Search Bar module");
+export const SearchBar = () => {
+  const setSearchedValue = useStoreMovies(store => store.setSearchedValue);
+  const handleSearch = event => {
+    console.log(event.target.value);
+    setSearchedValue(event.target.value);
+  };
+
+  return (
+    <div>
+      <Input
+        className="w-full"
+        placeholder="Search for movies, TV shows, people..."
+        prefix={<Search />}
+        onChange={handleSearch}
+      />
+    </div>
+  );
+};
