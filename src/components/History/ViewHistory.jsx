@@ -17,14 +17,14 @@ export const ViewHistory = () => {
   }, [selectedMovie, moviesHistory]);
 
   return (
-    <div className="w-full p-2">
+    <div className="flex h-full w-full flex-col p-2">
       <Typography className="mb-5 border-b border-gray-300 pb-2" style="h1">
         View History
       </Typography>
       {isEmpty(moviesHistory) ? (
-        <NoData className="h-full w-full" title="No recent History" />
+        <NoData className="w-full" title="No recent History" />
       ) : (
-        <div className="flex h-64 flex-col overflow-y-auto">
+        <div className="flex flex-1 flex-col overflow-y-auto">
           {moviesHistory.map(movie => (
             <div
               className="history-item rounded-md p-2"

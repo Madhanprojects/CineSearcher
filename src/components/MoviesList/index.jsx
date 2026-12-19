@@ -16,12 +16,12 @@ export const MoviesList = () => {
   const history = useHistory();
   const [openDetails, setOpenDetails] = useState(null);
   const [page, setPage] = useState(1);
-  const isLoading = useStoreMovies(store => store.isLoading);
 
+  const isLoading = useStoreMovies(store => store.isLoading);
   const totalMovies = useStoreMovies(store => store.totalMovies);
   const searchedValue = useStoreMovies(state => state.searchedValue);
   const moviesList = useStoreMovies(state => state.moviesList);
-  console.log(totalMovies);
+
   useEffect(() => {
     if (searchedValue === "") Toastr.error("No Results Found");
     history.replace({
@@ -45,7 +45,7 @@ export const MoviesList = () => {
 
   return (
     <>
-      <div className="flex flex-row gap-5">
+      <div className="flex min-h-screen flex-row items-stretch gap-5">
         <div className="w-2/3">
           <SearchBar />
           {isEmpty(moviesList) ? (
