@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
-import { Typography } from "neetoui";
+import { NoData, Typography } from "neetoui";
+import { isEmpty } from "ramda";
 import { useStoreHistory } from "stores/useStoreHistory";
 
 export const ViewHistory = () => {
@@ -20,21 +21,29 @@ export const ViewHistory = () => {
       <Typography className="mb-5 border-b border-gray-300 pb-2" style="h1">
         View History
       </Typography>
-      <div className="flex h-64 flex-col overflow-y-auto">
-        {moviesHistory.map(movie => (
-          <div
-            id={movie.imdbID}
-            key={movie.Title}
-            className={`history-item rounded-md p-2 ${
-              selectedMovie?.imdbID === movie.imdbID
-                ? "bg-blue-600 text-white"
-                : "bg-lightblue text-black"
-            }`}
-          >
-            {movie.Title}
-          </div>
-        ))}
-      </div>
+      {isEmpty(moviesHistory) ? (
+        <NoData className="h-full w-full" title="No recent History" />
+      ) : (
+        <div className="flex h-64 flex-col overflow-y-auto">
+          {moviesHistory.map(movie => (
+            <div
+              className="history-item rounded-md p-2"
+              id={movie.imdbID}
+              key={movie.Title}
+              style={{
+                backgroundColor:
+                  selectedMovie?.imdbID === movie.imdbID
+                    ? "#2f62ff"
+                    : "#E4E4F8",
+                color:
+                  selectedMovie?.imdbID === movie.imdbID ? "white" : "black",
+              }}
+            >
+              {movie.Title}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
