@@ -1,4 +1,4 @@
-import { fetchMovieDetails } from "apis/movieDetails";
+import { fetchMovieDetails } from "apis/movieDetailsApi";
 import { Typography, Button } from "neetoui";
 import { useStoreHistory } from "stores/useStoreHistory";
 

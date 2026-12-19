@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { fetchMovie } from "apis/movies";
+import { fetchMovie } from "apis/moviesApi";
 import PageLoader from "components/commons/PageLoader";
 import { ViewHistory } from "components/History/ViewHistory";
 import { SearchBar } from "components/MoviesList/SearchBar";
