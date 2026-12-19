@@ -28,13 +28,13 @@ code {
 }
 
 .history-item {
-  box-sizing: border-box;
-  text-content: cover;
-  height: 20px;
-  padding: 10px;
+  display: flex;
+  justify-content: center;
+  height: 30px;
   font-weight: 700;
   width: 100%;
-  margin: 10px;
+  margin: 5px;
+  text-align: center;
   border-radius: 8px;
   color: black;
   background-color: #E4E4F8;
