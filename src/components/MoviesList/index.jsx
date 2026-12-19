@@ -28,7 +28,7 @@ export const MoviesList = () => {
       search: `?search_value=${encodeURIComponent(searchedValue)}`,
     });
     setPage(1);
-  }, [searchedValue]);
+  }, [searchedValue, history]);
 
   useEffect(() => {
     const timerRef = setTimeout(() => {
