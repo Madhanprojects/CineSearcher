@@ -4,12 +4,14 @@ import { fetchMovie } from "apis/movies";
 import { ViewHistory } from "components/History/ViewHistory";
 import { SearchBar } from "components/MoviesList/SearchBar";
 import { Pagination } from "neetoui";
+import { useHistory } from "react-router-dom";
 import { useStoreMovies } from "stores/useStoreMovies";
 
 import { MovieCard } from "./MovieCard";
 import { MovieDetails } from "./MovieDetails";
 
 export const MoviesList = () => {
+  const history = useHistory();
   const [openDetails, setOpenDetails] = useState(null);
   const totalMovies = useStoreMovies(store => store.totalMovies);
   const searchedValue = useStoreMovies(state => state.searchedValue);
@@ -18,6 +20,9 @@ export const MoviesList = () => {
 
   console.log(totalMovies);
   useEffect(() => {
+    history.replace({
+      search: `?search_value=${encodeURIComponent(searchedValue)}`,
+    });
     setPage(1);
   }, [searchedValue]);
 
