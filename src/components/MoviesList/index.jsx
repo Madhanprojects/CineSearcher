@@ -33,7 +33,7 @@ export const MoviesList = () => {
       moviesParams,
     });
     setPage(1);
-  }, [searchedValue, history]);
+  }, [searchedValue, history, moviesParams]);
 
   const moviesList = data?.Search || [];
   const totalMovies = Number(data?.totalResults) || 0;
