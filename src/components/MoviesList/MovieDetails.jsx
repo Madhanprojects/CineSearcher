@@ -1,18 +1,28 @@
 import React from "react";
 
-import { Modal, Typography, Tag, Spinner } from "neetoui";
+import { Rating } from "neetoicons";
+import { Modal, Typography, Tag, Spinner, Tooltip } from "neetoui";
 import { useFetchMovieDetails } from "src/Hooks/reactQuery/useMovieDetailsApi";
+import { useStoreFavorites } from "stores/useStoreFavorites";
 
 import defaultImage from "../../assets/image-not-found.avif";
 
 export const MovieDetails = ({ movie, setOpenDetails }) => {
+  const setFavoriteMovies = useStoreFavorites(state => state.setFavoriteMovies);
+  const favoriteMovies = useStoreFavorites(state => state.favoriteMovies);
   const movieDetailsParams = { t: movie.Title };
   const { data, isLoading } = useFetchMovieDetails(movieDetailsParams);
-  console.log("isLoading: ", isLoading);
-
   const handleClose = () => {
     setOpenDetails(null);
   };
+
+  const isFavorite = () =>
+    favoriteMovies.some(mov => mov.imdbID.trim() === data.imdbID.trim());
+
+  const handleOnClick = data => {
+    setFavoriteMovies(data);
+  };
+  console.log("favorite Movies:", favoriteMovies);
 
   return (
     <Modal isOpen={Boolean(movie)} onClose={handleClose}>
@@ -23,9 +33,28 @@ export const MovieDetails = ({ movie, setOpenDetails }) => {
       ) : (
         <>
           <Modal.Header>
-            <Typography id="dialog1Title" style="h1">
-              <strong> {data?.Title}</strong>
-            </Typography>
+            <div className="flex items-center">
+              <Typography id="dialog1Title" style="h1">
+                <strong> {data?.Title}</strong>
+              </Typography>
+              <div>
+                <Tooltip
+                  followCursor="horizontal"
+                  position="right"
+                  content={
+                    isFavorite() ? "Remove from favorites" : "add to favorites"
+                  }
+                >
+                  <button
+                    className="ml-2 flex items-center"
+                    type="button"
+                    onClick={() => handleOnClick(data)}
+                  >
+                    <Rating fill={isFavorite() ? "yellow" : "none"} />
+                  </button>
+                </Tooltip>
+              </div>
+            </div>
             {data?.Genre.split(", ").map(genre => (
               <Tag key={genre} label={genre} onClose={() => {}} />
             ))}

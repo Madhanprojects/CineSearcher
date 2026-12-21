@@ -20,20 +20,21 @@ export const MoviesList = () => {
   const [debouncedSearch, setDebouncedSearch] = useState("");
 
   const searchedValue = useStoreMovies(state => state.searchedValue);
-
   const moviesParams = {
     s: debouncedSearch || "batman",
     page: Number(page) || 1,
   };
 
-  const { data, isLoading } = useFetchMovies(moviesParams);
-  console.log("after passing movieParams", data);
-
   useEffect(() => {
-    history.replace({
-      moviesParams,
+    const searchParams = new URLSearchParams({
+      s: debouncedSearch || "batman",
+      page: Number(page) || 1,
     });
-  }, [history, moviesParams]);
+
+    history.replace({ search: searchParams.toString() });
+  }, [history, debouncedSearch, page]);
+
+  const { data, isLoading } = useFetchMovies(moviesParams);
 
   const moviesList = data?.Search || [];
   const totalMovies = Number(data?.totalResults) || 0;
