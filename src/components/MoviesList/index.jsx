@@ -10,6 +10,7 @@ import { useHistory } from "react-router-dom";
 import { useFetchMovies } from "src/Hooks/reactQuery/useMoviesApi";
 import { useStoreMovies } from "stores/useStoreMovies";
 
+import { FilterComponent } from "./FilterComponent";
 import { MovieCard } from "./MovieCard";
 import { MovieDetails } from "./MovieDetails";
 
@@ -61,7 +62,14 @@ export const MoviesList = () => {
       <Header />
       <div className="flex min-h-screen flex-row items-stretch gap-5">
         <div className="w-2/3">
-          <SearchBar />
+          <div className="flex">
+            <div className="flex-1">
+              <SearchBar />
+            </div>
+            <div style={{ width: "20px" }}>
+              <FilterComponent />
+            </div>
+          </div>
           {isEmpty(moviesList) ? (
             <NoData className="h-full w-full" title="No movies to show" />
           ) : (
