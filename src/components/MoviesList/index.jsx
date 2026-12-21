@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 
-import { fetchMovie } from "apis/moviesApi";
 import PageLoader from "components/commons/PageLoader";
 import { ViewHistory } from "components/History/ViewHistory";
 import { SearchBar } from "components/MoviesList/SearchBar";
-import { Toastr, NoData, Pagination } from "neetoui";
+import { NoData, Pagination } from "neetoui";
 import { isEmpty } from "ramda";
 import { useHistory } from "react-router-dom";
+import { useFetchMovies } from "src/Hooks/reactQuery/useMoviesApi";
 import { useStoreMovies } from "stores/useStoreMovies";
 
 import { MovieCard } from "./MovieCard";
@@ -16,32 +16,43 @@ export const MoviesList = () => {
   const history = useHistory();
   const [openDetails, setOpenDetails] = useState(null);
   const [page, setPage] = useState(1);
+  const [debouncedSearch, setDebouncedSearch] = useState("");
 
-  const isLoading = useStoreMovies(store => store.isLoading);
-  const totalMovies = useStoreMovies(store => store.totalMovies);
   const searchedValue = useStoreMovies(state => state.searchedValue);
-  const moviesList = useStoreMovies(state => state.moviesList);
+
+  const moviesParams = {
+    s: debouncedSearch || "batman",
+    page: Number(page) || 1,
+  };
+
+  const { data, isLoading } = useFetchMovies(moviesParams);
+  console.log("after passing movieParams", data);
 
   useEffect(() => {
-    if (searchedValue === "") Toastr.error("No Results Found");
     history.replace({
-      search: `?search_value=${encodeURIComponent(searchedValue)}`,
+      moviesParams,
     });
     setPage(1);
   }, [searchedValue, history]);
 
+  const moviesList = data?.Search || [];
+  const totalMovies = Number(data?.totalResults) || 0;
+
   useEffect(() => {
     const timerRef = setTimeout(() => {
-      fetchMovie(searchedValue, page);
+      setDebouncedSearch(searchedValue);
     }, 1000);
 
     return () => clearTimeout(timerRef);
-  }, [searchedValue, page]);
+  }, [searchedValue]);
 
   const handlePageNavigation = nextPage => {
     setPage(nextPage);
   };
-  if (isLoading) return <PageLoader />;
+
+  if (isLoading) {
+    return <PageLoader />;
+  }
 
   return (
     <>
