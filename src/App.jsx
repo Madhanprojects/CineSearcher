@@ -1,12 +1,12 @@
+import { Favourites } from "components/Favourites";
 import { MoviesList } from "components/MoviesList";
-import { BrowserRouter, Route, Switch } from "react-router-dom";
+import { Route, Switch } from "react-router-dom";
 
 const App = () => (
-  <BrowserRouter>
-    <Switch>
-      <Route component={MoviesList} path="/" />
-    </Switch>
-  </BrowserRouter>
+  <Switch>
+    <Route exact component={MoviesList} path="/" />
+    <Route exact component={Favourites} path="/favourites" />
+  </Switch>
 );
 
 export default App;

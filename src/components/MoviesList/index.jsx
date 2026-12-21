@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import Header from "components/commons/Header";
 import PageLoader from "components/commons/PageLoader";
 import { ViewHistory } from "components/History/ViewHistory";
 import { SearchBar } from "components/MoviesList/SearchBar";
@@ -32,8 +33,7 @@ export const MoviesList = () => {
     history.replace({
       moviesParams,
     });
-    setPage(1);
-  }, [searchedValue, history, moviesParams]);
+  }, [history, moviesParams]);
 
   const moviesList = data?.Search || [];
   const totalMovies = Number(data?.totalResults) || 0;
@@ -41,6 +41,7 @@ export const MoviesList = () => {
   useEffect(() => {
     const timerRef = setTimeout(() => {
       setDebouncedSearch(searchedValue);
+      setPage(1);
     }, 1000);
 
     return () => clearTimeout(timerRef);
@@ -56,6 +57,7 @@ export const MoviesList = () => {
 
   return (
     <>
+      <Header />
       <div className="flex min-h-screen flex-row items-stretch gap-5">
         <div className="w-2/3">
           <SearchBar />
