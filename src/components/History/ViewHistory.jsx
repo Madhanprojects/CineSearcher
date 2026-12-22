@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { Delete } from "neetoicons";
-import { NoData, Typography, Alert } from "neetoui";
+import { NoData, Typography, Alert, Toastr } from "neetoui";
 import { isEmpty } from "ramda";
 import { useStoreHistory } from "stores/useStoreHistory";
 
@@ -26,11 +26,11 @@ export const ViewHistory = () => {
   const handleConfirmClear = () => {
     clearHistory();
     setIsOpen(false);
+
+    return Toastr.error("No History To Delete");
   };
 
-  const handleDeleteElement = movie => {
-    removeMovieFromHistory(movie.imdbID);
-  };
+  const handleDeleteElement = movie => removeMovieFromHistory(movie.imdbID);
 
   return (
     <>
