@@ -1,7 +1,8 @@
+import { t } from "i18next";
 import { Typography, Button } from "neetoui";
 import { useStoreHistory } from "stores/useStoreHistory";
 
-import defaultImage from "../../assets/image-not-found.avif";
+import defaultImage from "../../../assets/image-not-found.avif";
 
 export const MovieCard = ({ setOpenDetails, movie }) => {
   const setSelectedMovie = useStoreHistory(store => store.setSelectedMovie);
@@ -9,7 +10,6 @@ export const MovieCard = ({ setOpenDetails, movie }) => {
 
   const handleOnClick = movie => {
     setOpenDetails(movie);
-    console.log("get Selected Movie: ", movie);
     setSelectedMovie(movie);
     setMoviesHistory(movie);
   };
@@ -23,18 +23,17 @@ export const MovieCard = ({ setOpenDetails, movie }) => {
           src={movie.Poster}
           onError={e => {
             e.target.onerror = null;
-            console.log("image not found");
             e.target.src = defaultImage;
           }}
         />
       </div>
       <div>
         <Typography className="mt- -2 my-5 font-bold">{movie.Title}</Typography>
-        <Typography className="my-5">
+        <Typography className="my-5" style="body1">
           {movie.Type} • {movie.Year}
         </Typography>
         <Button className="view-button" onClick={() => handleOnClick(movie)}>
-          View Details
+          {t("movies.card.viewDetails")}
         </Button>
       </div>
     </div>

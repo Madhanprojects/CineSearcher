@@ -1,0 +1,66 @@
+{
+  "common": {
+    "appName": {
+      "cine": "Cine",
+      "searcher": "Searcher"
+    },
+    "nav": {
+      "home": "Home",
+      "favourites": "Favourites"
+    },
+    "noMoviesToShow": "No movies to show",
+    "notAvailable": "N/A"
+  },
+  "movies": {
+    "details": {
+      "noPlot": "No plot summary available.",
+      "director": "Director:",
+      "noDirector": "No director information available.",
+      "actors": "Actors:",
+      "noActors": "No actors information available.",
+      "boxOffice": "Box office:",
+      "noBoxOffice": "No box office information available.",
+      "year": "Year:",
+      "runtime": "Runtime:",
+      "noRuntime": "No runtime information available.",
+      "language": "Language:",
+      "noLanguage": "No language information available.",
+      "rated": "Rated:",
+      "noRatings": "No ratings available.",
+      "addToFavourites": "Add to favourites",
+      "removeFromFavourites": "Remove from favourites"
+    },
+    "filter": {
+      "yearLabel": "Year:",
+      "yearPlaceholder": "Enter a year",
+      "typeLabel": "Type:",
+      "movies": "Movies",
+      "series": "Series",
+      "invalidYearError": "Invalid year input"
+    },
+    "card": {
+      "viewDetails": "View details"
+    },
+    "searchPlaceholder": "Search for movies, TV shows, people"
+  },
+  "history": {
+    "title": "View history",
+    "clearAll": "Clear all",
+    "noHistory": "No recent history",
+    "noHistoryToDeleteError": "No history to delete",
+    "clearAlert": {
+      "title": "Clear all the history?",
+      "message": "Are you sure you want to remove all movies from your viewing history?",
+      "submit": "Clear",
+      "cancel": "Cancel"
+    }
+  },
+  "favourites": {
+    "title": "Favorites",
+    "imdbRating": "IMDB rating: {{rating}}/10"
+  },
+  "notFound": {
+    "title": "The page you're looking for can't be found",
+    "backToHome": "Back to home"
+  }
+}

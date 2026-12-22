@@ -1,27 +1,41 @@
+import { t } from "i18next";
 import { Typography } from "neetoui";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 const Header = () => (
   <>
     <div className="m-6 flex items-center gap-10">
       <Typography style="h1">
-        <span style={{ color: "blue", fontWeight: "bold" }}>Cine</span>
-        <span style={{ color: "black", fontWeight: "bold" }}>Searcher</span>
+        <span style={{ color: "blue", fontWeight: "bold" }}>
+          {t("common.appName.cine")}
+        </span>
+        <span style={{ color: "black", fontWeight: "bold" }}>
+          {t("common.appName.searcher")}
+        </span>
       </Typography>
       <div className="flex gap-5">
         <div>
-          <Link to="/">
+          <NavLink
+            exact
+            activeClassName="text-blue-600"
+            className="text-black"
+            to="/"
+          >
             <Typography component="span" style="body" weight="bold">
-              Home
+              {t("common.nav.home")}
             </Typography>
-          </Link>
+          </NavLink>
         </div>
         <div>
-          <Link to="/favourites">
+          <NavLink
+            activeClassName="text-blue-600"
+            className="text-black"
+            to="/favourites"
+          >
             <Typography component="span" style="body" weight="bold">
-              Favourites
+              {t("common.nav.favourites")}
             </Typography>
-          </Link>
+          </NavLink>
         </div>
       </div>
     </div>

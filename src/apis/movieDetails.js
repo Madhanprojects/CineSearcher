@@ -1,14 +1,12 @@
 import axios from "axios";
 
-const apikey = process.env.REACT_APP_OMDB_API_KEY;
+import { BASE_URL } from "./constants";
 
 const show = params =>
-  axios.get("", {
-    params: {
-      apikey,
-      ...params,
-    },
+  axios.get(BASE_URL, {
+    params,
   });
 
 const movieDetailsApi = { show };
+
 export default movieDetailsApi;

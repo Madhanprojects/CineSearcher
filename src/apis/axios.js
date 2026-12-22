@@ -9,7 +9,11 @@ const transformResponseKeysToCamelCase = response => {
 const responseInterceptors = () => {
   axios.interceptors.response.use(response => {
     transformResponseKeysToCamelCase(response);
-    if (!response.data) Toastr.error("No results Found");
+    if (response.data?.Response === "False") {
+      Toastr.error(response.data?.Error || "No results found", {
+        autoClose: 1000,
+      });
+    }
 
     return response.data;
   });
@@ -17,5 +21,8 @@ const responseInterceptors = () => {
 
 export default function initializeAxios() {
   axios.defaults.baseURL = "https://www.omdbapi.com/";
+  axios.defaults.params = {
+    apikey: process.env.REACT_APP_OMDB_API_KEY,
+  };
   responseInterceptors();
 }
