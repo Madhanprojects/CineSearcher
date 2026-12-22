@@ -1,15 +1,22 @@
 import { useEffect, useState } from "react";
 
+import { t } from "i18next";
 import { Filter, Close } from "neetoicons";
 import { Dropdown, Input, Label, Checkbox, Toastr } from "neetoui";
 import { useStoreMovies } from "stores/useStoreMovies";
+import { useShallow } from "zustand/shallow";
 
 export const FilterComponent = () => {
-  const setType = useStoreMovies(state => state.setType);
-  const setFilterYear = useStoreMovies(state => state.setFilterYear);
-  const yearFilter = useStoreMovies(state => state.yearFilter);
-  const setTypeFilter = useStoreMovies(state => state.setTypeFilter);
-  const typeFilter = useStoreMovies(state => state.typeFilter);
+  const { setType, setFilterYear, yearFilter, setTypeFilter, typeFilter } =
+    useStoreMovies(
+      useShallow(state => ({
+        setType: state.setType,
+        setFilterYear: state.setFilterYear,
+        yearFilter: state.yearFilter,
+        setTypeFilter: state.setTypeFilter,
+        typeFilter: state.typeFilter,
+      }))
+    );
 
   const [year, setYear] = useState(yearFilter);
   const [isOpen, setIsOpen] = useState(false);
@@ -29,7 +36,7 @@ export const FilterComponent = () => {
       if (typeFilter.movies && typeFilter.series) setType(null);
 
       if ((year !== "" && year < 1888) || year > 2026) {
-        Toastr.error("Invalid Year Input", { autoClose: 1000 });
+        Toastr.error(t("movies.filter.invalidYearError"), { autoClose: 1000 });
         setYear("");
       }
 
@@ -44,6 +51,7 @@ export const FilterComponent = () => {
   }, [typeFilter.movies, typeFilter.series, year, setFilterYear, setType]);
 
   const handleFilterYear = event => {
+    if (!event.target.value) return setYear("");
     const inputYear = Number(event.target.value);
 
     return setYear(inputYear);
@@ -78,16 +86,13 @@ export const FilterComponent = () => {
           <div className="flex justify-between">
             <Label htmlFor="filter-year">Year:</Label>
             <button onClick={handleClose}>
-              {" "}
               <Close />
             </button>
           </div>
           <Input
             className="m-5"
             id="filter-year"
-            max={2026}
-            min={1900}
-            placeholder="Enter a Year"
+            placeholder={t("movies.filter.yearPlaceholder")}
             type="number"
             value={year}
             onChange={handleFilterYear}
@@ -95,10 +100,10 @@ export const FilterComponent = () => {
         </div>
         <Divider />
         <div>
-          <Label className="m-4">Type:</Label>
+          <Label className="m-4">{t("movies.filter.typeLabel")}</Label>
           <div className="flex items-center">
             <div className="m-4 flex gap-4">
-              <Label htmlFor="movies">movies</Label>
+              <Label htmlFor="movies">{t("movies.filter.movies")}</Label>
               <Checkbox
                 checked={typeFilter.movies}
                 id="movies"
@@ -106,7 +111,7 @@ export const FilterComponent = () => {
               />
             </div>
             <div className="m-4 flex gap-4">
-              <Label htmlFor="series">series</Label>
+              <Label htmlFor="series">{t("movies.filter.series")}</Label>
               <Checkbox
                 checked={typeFilter.series}
                 id="series"

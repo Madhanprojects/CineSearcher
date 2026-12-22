@@ -8,4 +8,6 @@ export const useFetchMovieDetails = params =>
     queryKey: [QUERY_KEYS.MOVIEDETAILS, params],
 
     queryFn: () => movieDetailsApi.show(params),
+
+    enabled: Boolean(params),
   });

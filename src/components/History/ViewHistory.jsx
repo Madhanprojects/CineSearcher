@@ -1,15 +1,23 @@
 import { useEffect, useState } from "react";
 
+import { t } from "i18next";
 import { Delete } from "neetoicons";
-import { NoData, Typography, Alert, Toastr } from "neetoui";
+import { NoData, Typography, Alert } from "neetoui";
 import { isEmpty } from "ramda";
 import { useStoreHistory } from "stores/useStoreHistory";
+import { useShallow } from "zustand/shallow";
 
 export const ViewHistory = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const moviesHistory = useStoreHistory(store => store.moviesHistory);
-  const selectedMovie = useStoreHistory(store => store.selectedMovie);
-  const clearHistory = useStoreHistory(store => store.clearHistory);
+
+  const { moviesHistory, selectedMovie, clearHistory } = useStoreHistory(
+    useShallow(state => ({
+      moviesHistory: state.moviesHistory,
+      selectedMovie: state.selectedMovie,
+      clearHistory: state.selectedMovie,
+    }))
+  );
+
   const removeMovieFromHistory = useStoreHistory(
     store => store.removeMovieFromHistory
   );
@@ -24,9 +32,6 @@ export const ViewHistory = () => {
   }, [selectedMovie, moviesHistory]);
 
   const handleConfirmClear = () => {
-    if (moviesHistory) {
-      Toastr.error("No History To Delete", { autoClose: 1500 });
-    }
     clearHistory();
     setIsOpen(false);
   };
@@ -38,17 +43,17 @@ export const ViewHistory = () => {
       <div className="flex h-full w-full flex-col p-2">
         <div className="flex items-center justify-between p-4">
           <Typography className="mb-5 border-b border-gray-300 pb-2" style="h1">
-            View History
+            {t("history.title")}
           </Typography>
           <button
             style={{ fontWeight: "bold", color: "red" }}
             onClick={() => setIsOpen(true)}
           >
-            Clear all
+            {t("history.clearAll")}
           </button>
         </div>
         {isEmpty(moviesHistory) ? (
-          <NoData className="w-full" title="No recent History" />
+          <NoData className="w-full" title={t("history.noHistory")} />
         ) : (
           <div className="flex flex-1 flex-col overflow-y-auto">
             {moviesHistory.map(movie => (
@@ -77,9 +82,9 @@ export const ViewHistory = () => {
         )}
       </div>
       <Alert
-        cancelButtonLabel="Cancel"
+        cancelButtonLabel={t("history.clearAlert.cancel")}
         isOpen={isOpen}
-        message="Are you sure you want to remove all movies from your viewing history?"
+        message={t("history.clearAlert.message")}
         size="large"
         submitButtonLabel="Clear"
         title="Clear all the History?"

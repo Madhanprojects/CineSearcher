@@ -8,4 +8,6 @@ export const useFetchMovies = params =>
     queryKey: [QUERY_KEYS.MOVIES, params],
 
     queryFn: () => moviesApi.fetch(params),
+
+    enabled: Boolean(params),
   });

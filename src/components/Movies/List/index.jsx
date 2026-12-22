@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 
 import PageLoader from "components/commons/PageLoader";
+import { t } from "i18next";
 import { NoData, Pagination } from "neetoui";
 import { isEmpty } from "ramda";
 import { useHistory } from "react-router-dom";
 import { useFetchMovies } from "src/Hooks/reactQuery/useMoviesApi";
+import useDebounce from "src/Hooks/useDebounce";
 import { useStoreMovies } from "stores/useStoreMovies";
 import { useShallow } from "zustand/shallow";
 
@@ -22,8 +24,8 @@ export const MoviesList = () => {
       type: state.type,
     }))
   );
+  const debouncedSearch = useDebounce(searchedValue);
   const history = useHistory();
-  const [debouncedSearch, setDebouncedSearch] = useState(searchedValue);
   const [page, setPage] = useState(INITIAL_PAGE);
 
   const moviesParams = {
@@ -43,20 +45,10 @@ export const MoviesList = () => {
     history.replace({ search: searchParams.toString() });
   }, [history, debouncedSearch, page, type, yearFilter]);
 
-  useEffect(() => {
-    const timerRef = setTimeout(() => {
-      setDebouncedSearch(searchedValue);
-      setPage(INITIAL_PAGE);
-    }, 1000);
-
-    return () => clearTimeout(timerRef);
-  }, [searchedValue]);
-
   const handlePageNavigation = nextPage => {
     setPage(nextPage);
   };
   const { data, isFetching } = useFetchMovies(moviesParams);
-  console.log(data);
   const moviesList = data?.Search || [];
   const totalMovies = Number(data?.totalResults) || 0;
 
@@ -65,7 +57,10 @@ export const MoviesList = () => {
       {isFetching && <PageLoader />}
       <div className="flex min-h-screen flex-row items-stretch gap-5">
         {isEmpty(moviesList) ? (
-          <NoData className="h-full w-full" title="No movies to show" />
+          <NoData
+            className="h-full w-full"
+            title={t("common.noMoviesToShow")}
+          />
         ) : (
           <div className="my-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {moviesList.map(movie => (
