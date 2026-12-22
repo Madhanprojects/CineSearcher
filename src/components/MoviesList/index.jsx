@@ -10,6 +10,7 @@ import { useHistory } from "react-router-dom";
 import { useFetchMovies } from "src/Hooks/reactQuery/useMoviesApi";
 import { useStoreMovies } from "stores/useStoreMovies";
 
+import { FilterComponent } from "./FilterComponent";
 import { MovieCard } from "./MovieCard";
 import { MovieDetails } from "./MovieDetails";
 
@@ -17,22 +18,30 @@ export const MoviesList = () => {
   const history = useHistory();
   const [openDetails, setOpenDetails] = useState(null);
   const [page, setPage] = useState(1);
-  const [debouncedSearch, setDebouncedSearch] = useState("");
-
   const searchedValue = useStoreMovies(state => state.searchedValue);
+
+  const [debouncedSearch, setDebouncedSearch] = useState(searchedValue);
+
+  const yearFilter = useStoreMovies(state => state.yearFilter);
+  const type = useStoreMovies(state => state.type);
+
   const moviesParams = {
     s: debouncedSearch || "batman",
     page: Number(page) || 1,
+    ...(yearFilter && { y: yearFilter }),
+    ...(type && { type }),
   };
 
   useEffect(() => {
     const searchParams = new URLSearchParams({
       s: debouncedSearch || "batman",
       page: Number(page) || 1,
+      ...(yearFilter && { y: yearFilter }),
+      ...(type && { type }),
     });
 
     history.replace({ search: searchParams.toString() });
-  }, [history, debouncedSearch, page]);
+  }, [history, debouncedSearch, page, type, yearFilter]);
 
   const { data, isLoading } = useFetchMovies(moviesParams);
 
@@ -61,7 +70,14 @@ export const MoviesList = () => {
       <Header />
       <div className="flex min-h-screen flex-row items-stretch gap-5">
         <div className="w-2/3">
-          <SearchBar />
+          <div className="flex">
+            <div className="flex-1">
+              <SearchBar value={debouncedSearch} />
+            </div>
+            <div style={{ width: "20px" }}>
+              <FilterComponent />
+            </div>
+          </div>
           {isEmpty(moviesList) ? (
             <NoData className="h-full w-full" title="No movies to show" />
           ) : (
