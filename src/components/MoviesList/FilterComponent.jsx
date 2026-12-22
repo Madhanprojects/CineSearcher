@@ -24,7 +24,7 @@ export const FilterComponent = () => {
       }
 
       if (!(typeFilter.movies && typeFilter.series)) {
-        return setType(typeFilter.movies ? "movie" : "series");
+        setType(typeFilter.movies ? "movie" : "series");
       }
 
       return setFilterYear(year);
