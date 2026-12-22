@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { Filter } from "neetoicons";
+import { Filter, Close } from "neetoicons";
 import { Dropdown, Input, Label, Checkbox, Toastr } from "neetoui";
 import { useStoreMovies } from "stores/useStoreMovies";
 
@@ -12,13 +12,23 @@ export const FilterComponent = () => {
   const typeFilter = useStoreMovies(state => state.typeFilter);
 
   const [year, setYear] = useState(yearFilter);
+  const [isOpen, setIsOpen] = useState(false);
+
   const { Menu, Divider } = Dropdown;
+
+  const handleClose = () => {
+    setType(null);
+    setFilterYear(null);
+    setYear("");
+    setTypeFilter({ movies: true, series: true });
+    setIsOpen(false);
+  };
 
   useEffect(() => {
     const timerRef = setTimeout(() => {
       if (typeFilter.movies && typeFilter.series) setType(null);
 
-      if (!(year === "" || year !== 0 || (year >= 1888 && year <= 2026))) {
+      if (year < 1888 || year > 2026) {
         Toastr.error("Invalid Year Input", { autoClose: 1000 });
         setYear("");
       }
@@ -31,7 +41,7 @@ export const FilterComponent = () => {
     }, 1000);
 
     return () => clearTimeout(timerRef);
-  }, [typeFilter.movies, typeFilter.series, year]);
+  }, [typeFilter.movies, typeFilter.series, year, setFilterYear, setType]);
 
   const handleFilterYear = event => {
     const inputYear = Number(event.target.value);
@@ -50,7 +60,13 @@ export const FilterComponent = () => {
   };
 
   return (
-    <Dropdown buttonStyle="text" closeOnSelect={false} icon={Filter}>
+    <Dropdown
+      buttonStyle="text"
+      closeOnSelect={false}
+      icon={Filter}
+      isOpen={isOpen}
+      onClick={() => setIsOpen(prev => !prev)}
+    >
       <Menu className="align-center flex w-80 max-w-none flex-col p-4">
         <div
           style={{
@@ -59,7 +75,13 @@ export const FilterComponent = () => {
             boxSizing: "border-box",
           }}
         >
-          <Label htmlFor="filter-year">Year:</Label>
+          <div className="flex justify-between">
+            <Label htmlFor="filter-year">Year:</Label>
+            <button onClick={handleClose}>
+              {" "}
+              <Close />
+            </button>
+          </div>
           <Input
             className="m-5"
             id="filter-year"
