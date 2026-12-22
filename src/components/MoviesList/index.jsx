@@ -74,9 +74,8 @@ export const MoviesList = () => {
               <FilterComponent />
             </div>
           </div>
-          {isLoading ? (
-            <PageLoader />
-          ) : isEmpty(moviesList) ? (
+          {isLoading && <PageLoader />}
+          {isEmpty(moviesList) ? (
             <NoData className="h-full w-full" title="No movies to show" />
           ) : (
             <div className="my-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
