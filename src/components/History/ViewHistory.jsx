@@ -24,10 +24,11 @@ export const ViewHistory = () => {
   }, [selectedMovie, moviesHistory]);
 
   const handleConfirmClear = () => {
+    if (moviesHistory) {
+      Toastr.error("No History To Delete", { autoClose: 1500 });
+    }
     clearHistory();
     setIsOpen(false);
-
-    return Toastr.error("No History To Delete");
   };
 
   const handleDeleteElement = movie => removeMovieFromHistory(movie.imdbID);

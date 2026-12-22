@@ -1,4 +1,4 @@
-import { Default_search_para } from "components/MoviesList/constants";
+import { Default_search_para } from "components/Movies/constants";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
