@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 import { t } from "i18next";
 import { Delete } from "neetoicons";
-import { NoData, Typography, Alert } from "neetoui";
+import { NoData, Typography, Alert, Toastr } from "neetoui";
 import { isEmpty } from "ramda";
 import { useStoreHistory } from "stores/useStoreHistory";
 import { useShallow } from "zustand/shallow";
@@ -32,6 +32,9 @@ export const ViewHistory = () => {
   }, [selectedMovie, moviesHistory]);
 
   const handleConfirmClear = () => {
+    if (isEmpty(moviesHistory)) {
+      Toastr.error("no movies in the History", { autoClose: 1000 });
+    }
     clearHistory();
     setIsOpen(false);
   };
