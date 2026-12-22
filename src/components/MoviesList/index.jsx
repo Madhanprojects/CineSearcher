@@ -61,10 +61,6 @@ export const MoviesList = () => {
     setPage(nextPage);
   };
 
-  if (isLoading) {
-    return <PageLoader />;
-  }
-
   return (
     <>
       <Header />
@@ -78,7 +74,9 @@ export const MoviesList = () => {
               <FilterComponent />
             </div>
           </div>
-          {isEmpty(moviesList) ? (
+          {isLoading ? (
+            <PageLoader />
+          ) : isEmpty(moviesList) ? (
             <NoData className="h-full w-full" title="No movies to show" />
           ) : (
             <div className="my-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
