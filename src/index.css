@@ -29,10 +29,11 @@ code {
 
 .history-item {
   display: flex;
-  justify-content: center;
-  height: 30px;
+  justify-content: space-between;
+  height: 40px;
   font-weight: 700;
   width: 100%;
+  padding: 10px;
   margin: 5px;
   text-align: center;
   border-radius: 8px;
