@@ -1,17 +1,26 @@
 import React from "react";
 
+import initializeAxios from "apis/axios";
 import ReactDOM from "react-dom/client";
+import { QueryClientProvider } from "react-query";
+import { BrowserRouter } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
+import queryClient from "utils/queryClient";
 
 import App from "./App";
 import "./index.css";
 import reportWebVitals from "./reportWebVitals";
 
+initializeAxios();
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
-    <ToastContainer autoClose={1000} />
-    <App />
+    <QueryClientProvider client={queryClient}>
+      <ToastContainer autoClose={1000} />
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </QueryClientProvider>
   </React.StrictMode>
 );
 

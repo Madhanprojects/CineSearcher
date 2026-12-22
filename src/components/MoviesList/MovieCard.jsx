@@ -1,19 +1,17 @@
-import { fetchMovieDetails } from "apis/movieDetailsApi";
 import { Typography, Button } from "neetoui";
 import { useStoreHistory } from "stores/useStoreHistory";
 
 import defaultImage from "../../assets/image-not-found.avif";
 
-console.log("in the Movie Card file");
 export const MovieCard = ({ setOpenDetails, movie }) => {
   const setSelectedMovie = useStoreHistory(store => store.setSelectedMovie);
   const setMoviesHistory = useStoreHistory(store => store.setMoviesHistory);
-  const handleOnClick = async movie => {
-    console.log("Inside MovieCard", movie);
-    const movieid = await fetchMovieDetails(movie.Title);
-    setOpenDetails(movieid);
-    setMoviesHistory(movieid);
-    setSelectedMovie(movieid);
+
+  const handleOnClick = movie => {
+    setOpenDetails(movie);
+    console.log("get Selected Movie: ", movie);
+    setSelectedMovie(movie);
+    setMoviesHistory(movie);
   };
 
   return (
