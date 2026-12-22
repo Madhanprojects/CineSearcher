@@ -14,7 +14,7 @@ export const ViewHistory = () => {
     useShallow(state => ({
       moviesHistory: state.moviesHistory,
       selectedMovie: state.selectedMovie,
-      clearHistory: state.selectedMovie,
+      clearHistory: state.clearHistory,
     }))
   );
 
