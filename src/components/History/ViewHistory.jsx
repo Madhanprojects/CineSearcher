@@ -8,7 +8,6 @@ import { useStoreHistory } from "stores/useStoreHistory";
 import { useShallow } from "zustand/shallow";
 
 export const ViewHistory = () => {
-  console.log("in the view-History");
   const [isOpen, setIsOpen] = useState(false);
   const alertRef = useRef("");
   const movieToBeDeleted = useRef("");
@@ -36,7 +35,6 @@ export const ViewHistory = () => {
   const handleClick = (alertType, movie) => {
     alertRef.current = alertType;
     if (alertRef.current === "delete") movieToBeDeleted.current = movie;
-    console.log("movie to be deleted: ", movieToBeDeleted.current);
     setIsOpen(true);
   };
 
@@ -60,7 +58,10 @@ export const ViewHistory = () => {
           </Typography>
           <button
             disabled={isEmpty(moviesHistory)}
-            style={{ fontWeight: "bold", color: "red" }}
+            style={{
+              fontWeight: "bold",
+              color: isEmpty(moviesHistory) ? "grey" : "red",
+            }}
             onClick={() => handleClick("clear")}
           >
             {t("history.clearAll")}
@@ -103,12 +104,16 @@ export const ViewHistory = () => {
         message={
           alertRef.current === "clear"
             ? t("history.clearAlert.message")
-            : `Really wanna delete "${movieToBeDeleted.current.Title}", Changes are permenant`
+            : t("history.deleteAlert.message", {
+                DeleteElementTitle: movieToBeDeleted.current.Title,
+              })
         }
         title={
           alertRef.current === "clear"
             ? "Clear all the History?"
-            : `Deleting "${movieToBeDeleted.current.Title}" `
+            : t("history.deleteAlert.message", {
+                DeleteElementTitle: movieToBeDeleted.current.Title,
+              })
         }
         onClose={() => setIsOpen(false)}
         onSubmit={() => handleOnSubmit(movieToBeDeleted.current)}
