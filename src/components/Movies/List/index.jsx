@@ -47,7 +47,7 @@ export const MoviesList = () => {
   useEffect(() => {
     const searchParams = new URLSearchParams(moviesParams);
     history.replace({ search: searchParams.toString() });
-  }, [history, debouncedSearch, page, type, yearFilter]);
+  }, [history, debouncedSearch, page, type, yearFilter, moviesParams]);
 
   const handlePageNavigation = nextPage => {
     setPage(nextPage);
