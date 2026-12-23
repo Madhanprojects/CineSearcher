@@ -6,6 +6,8 @@ import { Dropdown, Input, Label, Checkbox } from "neetoui";
 import { useStoreMovies } from "stores/useStoreMovies";
 import { useShallow } from "zustand/shallow";
 
+import { CHECKOUT_FORM_VALIDATION_SCHEMA } from "./constants";
+
 export const FilterComponent = () => {
   const { setType, setFilterYear, yearFilter, setTypeFilter, typeFilter } =
     useStoreMovies(
@@ -19,6 +21,7 @@ export const FilterComponent = () => {
     );
 
   const [year, setYear] = useState(yearFilter);
+  const [yearError, setYearError] = useState("");
   const [isOpen, setIsOpen] = useState(false);
 
   const { Menu, Divider } = Dropdown;
@@ -34,14 +37,19 @@ export const FilterComponent = () => {
   useEffect(() => {
     const timerRef = setTimeout(() => {
       if (typeFilter.movies && typeFilter.series) setType(null);
-      console.log(year);
-      if ((year !== "" && year < 1888) || year > 2026) setYear("");
 
       if (!(typeFilter.movies && typeFilter.series)) {
         setType(typeFilter.movies ? "movie" : "series");
       }
-
-      return setFilterYear(year);
+      try {
+        const validated = CHECKOUT_FORM_VALIDATION_SCHEMA.validateSync({
+          year,
+        });
+        setFilterYear(validated.year ?? "");
+        setYearError("");
+      } catch (error) {
+        setYearError(error.message);
+      }
     }, 1000);
 
     return () => clearTimeout(timerRef);
@@ -88,6 +96,7 @@ export const FilterComponent = () => {
           </div>
           <Input
             className="m-5"
+            error={yearError}
             id="filter-year"
             placeholder={t("movies.filter.yearPlaceholder")}
             type="number"

@@ -10,7 +10,8 @@ const responseInterceptors = () => {
   axios.interceptors.response.use(response => {
     transformResponseKeysToCamelCase(response);
     if (response.data?.Response === "False") {
-      if (!response.data?.Error === "Incorrect IMDb ID.") {
+      console.log(response.data?.Error);
+      if (!(response.data?.Error === "Incorrect IMDb ID.")) {
         Toastr.error(response.data?.Error || "No results found", {
           autoClose: 1000,
         });

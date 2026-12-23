@@ -4,7 +4,7 @@ import { NavLink } from "react-router-dom";
 
 const Header = () => (
   <>
-    <div className="m-6 flex flex-row items-center gap-10">
+    <div className="m-6 flex flex-row items-center gap-5">
       <Typography style="h1">
         <span style={{ color: "blue", fontWeight: "bold" }}>
           {t("common.appName.cine")}
