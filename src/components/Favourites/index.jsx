@@ -23,7 +23,7 @@ export const Favourites = () => {
               className="favoriteMovieContainer rounded-lg border border-gray-300 bg-white shadow-md"
               key={movie.imdbID}
             >
-              <Typography className="truncate" style="h4" font-bold>
+              <Typography className="truncate" style="h4" weight="bold">
                 {movie.Title}
               </Typography>
               <Typography
