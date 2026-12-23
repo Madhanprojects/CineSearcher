@@ -56,7 +56,7 @@
       "cancel": "Cancel"
     },
     "deleteAlert": {
-      "title": "Delete <bold>{{DeleteElementTitle}}</bold>",
+      "title": "Delete <bold>{{DeleteElementTitle}}</bold>?",
       "message": "Are you sure you want to delete <bold>{{DeleteElementTitle}}</bold> from your history?",
       "submit": "Delete"
     }
