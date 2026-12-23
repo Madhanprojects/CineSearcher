@@ -1,15 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 import { t } from "i18next";
 import { Delete } from "neetoicons";
-import { NoData, Typography, Alert, Toastr } from "neetoui";
+import { NoData, Typography, Alert } from "neetoui";
 import { isEmpty } from "ramda";
 import { useStoreHistory } from "stores/useStoreHistory";
 import { useShallow } from "zustand/shallow";
 
 export const ViewHistory = () => {
+  console.log("in the view-History");
   const [isOpen, setIsOpen] = useState(false);
-
+  const alertRef = useRef("");
+  const movieToBeDeleted = useRef("");
   const { moviesHistory, selectedMovie, clearHistory } = useStoreHistory(
     useShallow(state => ({
       moviesHistory: state.moviesHistory,
@@ -31,26 +33,35 @@ export const ViewHistory = () => {
     }
   }, [selectedMovie, moviesHistory]);
 
-  const handleConfirmClear = () => {
-    if (isEmpty(moviesHistory)) {
-      Toastr.error("no movies in the History", { autoClose: 1000 });
-    }
-    clearHistory();
-    setIsOpen(false);
+  const handleClick = (alertType, movie) => {
+    alertRef.current = alertType;
+    if (alertRef.current === "delete") movieToBeDeleted.current = movie;
+    console.log("movie to be deleted: ", movieToBeDeleted.current);
+    setIsOpen(true);
   };
 
-  const handleDeleteElement = movie => removeMovieFromHistory(movie.imdbID);
+  const handleOnSubmit = movie => {
+    if (alertRef.current === "delete") {
+      removeMovieFromHistory(movie.imdbID);
+
+      return setIsOpen(false);
+    }
+    clearHistory();
+
+    return setIsOpen(false);
+  };
 
   return (
     <>
-      <div className="flex h-full w-full flex-col p-2">
+      <div className="flex h-full flex-col">
         <div className="flex items-center justify-between p-4">
-          <Typography className="mb-5 border-b border-gray-300 pb-2" style="h1">
+          <Typography className="mb-5 " style="h1">
             {t("history.title")}
           </Typography>
           <button
+            disabled={isEmpty(moviesHistory)}
             style={{ fontWeight: "bold", color: "red" }}
-            onClick={() => setIsOpen(true)}
+            onClick={() => handleClick("clear")}
           >
             {t("history.clearAll")}
           </button>
@@ -73,9 +84,9 @@ export const ViewHistory = () => {
                     selectedMovie?.imdbID === movie.imdbID ? "white" : "black",
                 }}
               >
-                <div> {movie.Title}</div>
+                <div className="truncate"> {movie.Title}</div>
                 <div>
-                  <button onClick={() => handleDeleteElement(movie)}>
+                  <button onClick={() => handleClick("delete", movie)}>
                     <Delete />
                   </button>
                 </div>
@@ -87,12 +98,20 @@ export const ViewHistory = () => {
       <Alert
         cancelButtonLabel={t("history.clearAlert.cancel")}
         isOpen={isOpen}
-        message={t("history.clearAlert.message")}
         size="large"
-        submitButtonLabel="Clear"
-        title="Clear all the History?"
+        submitButtonLabel={alertRef.current === "clear" ? "clear" : "delete"}
+        message={
+          alertRef.current === "clear"
+            ? t("history.clearAlert.message")
+            : `Really wanna delete "${movieToBeDeleted.current.Title}", Changes are permenant`
+        }
+        title={
+          alertRef.current === "clear"
+            ? "Clear all the History?"
+            : `Deleting "${movieToBeDeleted.current.Title}" `
+        }
         onClose={() => setIsOpen(false)}
-        onSubmit={handleConfirmClear}
+        onSubmit={() => handleOnSubmit(movieToBeDeleted.current)}
       />
     </>
   );

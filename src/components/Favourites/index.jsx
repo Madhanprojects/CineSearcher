@@ -1,6 +1,6 @@
 import Header from "components/commons/Header";
 import { t } from "i18next";
-import { Typography, NoData } from "neetoui";
+import { NoData } from "neetoui";
 import { isEmpty } from "ramda";
 import { useStoreFavorites } from "stores/useStoreFavorites";
 
@@ -10,9 +10,6 @@ export const Favourites = () => {
   return (
     <>
       <Header />
-      <Typography style="h1" weight="bold">
-        {t("favourites.title")}
-      </Typography>
       <div className="favoriteMoviesContainer">
         {isEmpty(favoriteMovies) ? (
           <NoData

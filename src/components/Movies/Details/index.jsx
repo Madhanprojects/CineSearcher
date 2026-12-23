@@ -18,7 +18,7 @@ export const MovieDetails = ({ movie, setOpenDetails }) => {
     }))
   );
 
-  const movieDetailsParams = { t: movie.Title };
+  const movieDetailsParams = { i: movie.imdbID };
   const { data, isLoading } = useFetchMovieDetails(movieDetailsParams);
   const handleClose = () => {
     setOpenDetails(null);
@@ -57,7 +57,7 @@ export const MovieDetails = ({ movie, setOpenDetails }) => {
                   type="button"
                   onClick={() => handleOnClick(data)}
                 >
-                  <Rating fill={isFavorite() ? "yellow" : "none"} />
+                  <Rating fill={isFavorite() ? "black" : "None"} />
                 </button>
               </Tooltip>
             </div>

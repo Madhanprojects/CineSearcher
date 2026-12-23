@@ -57,7 +57,7 @@
   },
   "favourites": {
     "title": "Favorites",
-    "imdbRating": "IMDB rating: {{rating}}/10"
+    "imdbRating": "rating: {{rating}}/10"
   },
   "notFound": {
     "title": "The page you're looking for can't be found",
