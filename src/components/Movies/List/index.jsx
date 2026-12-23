@@ -58,23 +58,25 @@ export const MoviesList = () => {
 
   return (
     <>
-      {isFetching && <PageLoader />}
       <div className="flex min-h-screen flex-row items-center gap-5">
-        {isEmpty(moviesList) ? (
+        {isFetching && <PageLoader />}
+        {isEmpty(moviesList) && !isFetching ? (
           <NoData
             className="h-full w-full"
             title={t("common.noMoviesToShow")}
           />
         ) : (
-          <div className="my-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {moviesList.map(movie => (
-              <MovieCard
-                key={movie.imdbID}
-                movie={movie}
-                setOpenDetails={setOpenDetails}
-              />
-            ))}
-          </div>
+          !isFetching && (
+            <div className="my-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+              {moviesList.map(movie => (
+                <MovieCard
+                  key={movie.imdbID}
+                  movie={movie}
+                  setOpenDetails={setOpenDetails}
+                />
+              ))}
+            </div>
+          )
         )}
       </div>
       {totalMovies > 10 && (
