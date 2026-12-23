@@ -8,7 +8,7 @@ const useDebounce = (value, delay = 1000) => {
     }, delay);
 
     return () => clearTimeout(timerRef);
-  }, [value]);
+  }, [value, delay]);
 
   return debouncedValue;
 };
