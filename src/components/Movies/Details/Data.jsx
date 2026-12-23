@@ -22,35 +22,43 @@ export const Data = ({ data }) => (
         lineHeight="normal"
         style="body2"
       >
-        {data?.Plot || t("movies.details.noPlot")}
+        {data?.Plot !== "N/A" ? data?.Plot : t("movies.details.noPlot")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
         <strong>Director: </strong>
-        {data?.Director || t("movies.details.noDirector")}
+        {data?.Director !== "N/A"
+          ? data?.Director
+          : t("movies.details.noDirector")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
         <strong>Actors: </strong>
-        {data?.Actors || t("movies.details.noActors")}
+        {data?.Actors !== "N/A" ? data?.Actors : t("movies.details.noActors")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
         <strong>Box Office: </strong>
-        {data?.BoxOffice || t("movies.details.noBoxOffice")}
+        {data?.BoxOffice !== "N/A"
+          ? data?.BoxOffice
+          : t("movies.details.noBoxOffice")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
         <strong>Year: </strong>
-        {data?.Year || t("common.notAvailable")}
+        {data?.Year !== "N/A" ? data?.Year : t("common.notAvailable")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
         <strong>Runtime: </strong>
-        {data?.Runtime || t("movies.details.noRuntime")}
+        {data?.Runtime !== "N/A"
+          ? data?.Runtime
+          : t("movies.details.noRuntime")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
         <strong>Language: </strong>
-        {data?.Language || t("movies.details.noLanguage")}
+        {data?.Language !== "N/A"
+          ? data?.Language
+          : t("movies.details.noLanguage")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
         <strong>Rated: </strong>
-        {data?.Rated || t("movies.details.noRatings")}
+        {data?.Rated !== "N/A" ? data?.Rated : t("movies.details.noRatings")}
       </Typography>
     </div>
   </div>

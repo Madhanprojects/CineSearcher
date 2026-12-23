@@ -53,11 +53,16 @@
       "message": "Are you sure you want to remove all movies from your viewing history?",
       "submit": "Clear",
       "cancel": "Cancel"
+    },
+    "deleteAlert": {
+      "title": "Delete {{DeleteElementTitle}}",
+      "message": "Are you sure you want to delete {{DeleteElementTitle}} from your viewing history?"
     }
   },
   "favourites": {
     "title": "Favorites",
-    "imdbRating": "rating: {{rating}}/10"
+    "imdbRating": "Rating: {{rating}}/10",
+    "ratingNotAvailable": "Rating not available"
   },
   "notFound": {
     "title": "The page you're looking for can't be found",
