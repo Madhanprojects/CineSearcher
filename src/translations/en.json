@@ -41,7 +41,7 @@
     "card": {
       "viewDetails": "View details"
     },
-    "searchPlaceholder": "Search for movies, TV shows, people"
+    "searchPlaceholder": "Search for movies, series"
   },
   "history": {
     "title": "View history",
@@ -55,8 +55,8 @@
       "cancel": "Cancel"
     },
     "deleteAlert": {
-      "title": "Delete {{DeleteElementTitle}}",
-      "message": "Are you sure you want to delete {{DeleteElementTitle}} from your viewing history?"
+      "title": "Delete <bold>{{DeleteElementTitle}}</bold>",
+      "message": "Are you sure you want to delete <bold>{{DeleteElementTitle}}</bold> from your history?"
     }
   },
   "favourites": {

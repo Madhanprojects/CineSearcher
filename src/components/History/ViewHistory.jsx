@@ -4,6 +4,7 @@ import { t } from "i18next";
 import { Delete } from "neetoicons";
 import { NoData, Typography, Alert } from "neetoui";
 import { isEmpty } from "ramda";
+import { Trans } from "react-i18next";
 import { useStoreHistory } from "stores/useStoreHistory";
 import { useShallow } from "zustand/shallow";
 
@@ -61,6 +62,7 @@ export const ViewHistory = () => {
             style={{
               fontWeight: "bold",
               color: isEmpty(moviesHistory) ? "grey" : "red",
+              cursor: isEmpty(moviesHistory) ? "not-allowed" : "allowed",
             }}
             onClick={() => handleClick("clear")}
           >
@@ -102,18 +104,30 @@ export const ViewHistory = () => {
         size="large"
         submitButtonLabel={alertRef.current === "clear" ? "clear" : "delete"}
         message={
-          alertRef.current === "clear"
-            ? t("history.clearAlert.message")
-            : t("history.deleteAlert.message", {
+          alertRef.current === "clear" ? (
+            t("history.clearAlert.message")
+          ) : (
+            <Trans
+              components={{ bold: <strong /> }}
+              i18nKey="history.deleteAlert.message"
+              values={{
                 DeleteElementTitle: movieToBeDeleted.current.Title,
-              })
+              }}
+            />
+          )
         }
         title={
-          alertRef.current === "clear"
-            ? "Clear all the History?"
-            : t("history.deleteAlert.message", {
+          alertRef.current === "clear" ? (
+            t("history.clearAlert.title")
+          ) : (
+            <Trans
+              components={{ bold: <strong /> }}
+              i18nKey="history.deleteAlert.title"
+              values={{
                 DeleteElementTitle: movieToBeDeleted.current.Title,
-              })
+              }}
+            />
+          )
         }
         onClose={() => setIsOpen(false)}
         onSubmit={() => handleOnSubmit(movieToBeDeleted.current)}

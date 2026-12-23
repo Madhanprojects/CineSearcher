@@ -17,19 +17,20 @@ import { MovieDetails } from "../Details";
 
 export const MoviesList = () => {
   const [openDetails, setOpenDetails] = useState(null);
-  const { searchedValue, yearFilter, type } = useStoreMovies(
+  const { searchedValue, yearFilter, type, page, setPage } = useStoreMovies(
     useShallow(state => ({
       searchedValue: state.searchedValue,
       yearFilter: state.yearFilter,
       type: state.type,
+      page: state.page,
+      setPage: state.setPage,
     }))
   );
   const debouncedSearch = useDebounce(searchedValue);
   const history = useHistory();
-  const [page, setPage] = useState(INITIAL_PAGE);
 
   const moviesParams = {
-    s: debouncedSearch,
+    ...(debouncedSearch && { s: debouncedSearch }),
     ...(debouncedSearch && { page: Number(page) || 1 }),
     ...(yearFilter && { y: yearFilter }),
     ...(type && { type }),
@@ -37,7 +38,7 @@ export const MoviesList = () => {
 
   useEffect(() => {
     setPage(INITIAL_PAGE);
-  }, [yearFilter]);
+  }, [yearFilter, type]);
 
   useEffect(() => {
     const searchParams = new URLSearchParams({
@@ -58,11 +59,11 @@ export const MoviesList = () => {
 
   return (
     <>
-      <div className="flex min-h-screen flex-row items-center gap-5">
+      <div className="flex min-h-screen flex-row items-start gap-5">
         {isFetching && <PageLoader />}
         {isEmpty(moviesList) && !isFetching ? (
           <NoData
-            className="h-full w-full"
+            className="m-40 h-full w-full font-bold"
             title={t("common.noMoviesToShow")}
           />
         ) : (
