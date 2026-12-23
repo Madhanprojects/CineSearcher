@@ -25,39 +25,39 @@ export const Data = ({ data }) => (
         {data?.Plot !== "N/A" ? data?.Plot : t("movies.details.noPlot")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
-        <strong>Director: </strong>
+        <strong>{t("movies.details.director")} </strong>
         {data?.Director !== "N/A"
           ? data?.Director
           : t("movies.details.noDirector")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
-        <strong>Actors: </strong>
+        <strong>{t("movies.details.actors")} </strong>
         {data?.Actors !== "N/A" ? data?.Actors : t("movies.details.noActors")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
-        <strong>Box Office: </strong>
+        <strong>{t("movies.details.boxOffice")} </strong>
         {data?.BoxOffice !== "N/A"
           ? data?.BoxOffice
           : t("movies.details.noBoxOffice")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
-        <strong>Year: </strong>
+        <strong>{t("movies.details.year")} </strong>
         {data?.Year !== "N/A" ? data?.Year : t("common.notAvailable")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
-        <strong>Runtime: </strong>
+        <strong>{t("movies.details.runtime")} </strong>
         {data?.Runtime !== "N/A"
           ? data?.Runtime
           : t("movies.details.noRuntime")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
-        <strong>Language: </strong>
+        <strong>{t("movies.details.language")} </strong>
         {data?.Language !== "N/A"
           ? data?.Language
           : t("movies.details.noLanguage")}
       </Typography>
       <Typography lineHeight="normal" style="body2">
-        <strong>Rated: </strong>
+        <strong>{t("movies.details.rated")} </strong>
         {data?.Rated !== "N/A" ? data?.Rated : t("movies.details.noRatings")}
       </Typography>
     </div>

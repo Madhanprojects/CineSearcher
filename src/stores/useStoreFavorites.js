@@ -7,9 +7,11 @@ export const useStoreFavorites = create(
     setFavoriteMovies: movie =>
       set(state => {
         if (state.favoriteMovies.some(item => item.imdbID === movie.imdbID)) {
-          state.favoriteMovies.splice(state.favoriteMovies.indexOf(movie), 1);
-
-          return { favoriteMovies: [...state.favoriteMovies] };
+          return {
+            favoriteMovies: state.favoriteMovies.filter(
+              item => item.imdbID !== movie.imdbID
+            ),
+          };
         }
 
         return { favoriteMovies: [movie, ...state.favoriteMovies] };

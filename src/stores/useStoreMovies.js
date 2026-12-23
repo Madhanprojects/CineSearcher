@@ -1,4 +1,4 @@
-import { Default_search_para } from "components/Movies/constants";
+import { Default_search_para, INITIAL_PAGE } from "components/Movies/constants";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -8,6 +8,8 @@ export const useStoreMovies = create(
     yearFilter: null,
     typeFilter: { movies: true, series: true },
     type: null,
+    page: INITIAL_PAGE,
+    setPage: page => set(() => ({ ...{ page } })),
     setTypeFilter: obj =>
       set(() => ({
         typeFilter: {
@@ -16,7 +18,11 @@ export const useStoreMovies = create(
         },
       })),
     setFilterYear: year => set(() => ({ yearFilter: year })),
-    setType: type => set(() => ({ type })),
+    setType: type =>
+      set(() => ({
+        type,
+        page: INITIAL_PAGE,
+      })),
     setSearchedValue: input => set(() => ({ searchedValue: input })),
   }))
 );
