@@ -54,7 +54,7 @@ export const ViewHistory = () => {
     <>
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between p-4">
-          <Typography className="mb-5 " style="h1">
+          <Typography className="mb-5 " style="h3" weight="bold">
             {t("history.title")}
           </Typography>
           <button
@@ -62,7 +62,7 @@ export const ViewHistory = () => {
             style={{
               fontWeight: "bold",
               color: isEmpty(moviesHistory) ? "grey" : "red",
-              cursor: isEmpty(moviesHistory) ? "not-allowed" : "allowed",
+              cursor: isEmpty(moviesHistory) ? "not-allowed" : "pointer",
             }}
             onClick={() => handleClick("clear")}
           >
@@ -102,7 +102,6 @@ export const ViewHistory = () => {
         cancelButtonLabel={t("history.clearAlert.cancel")}
         isOpen={isOpen}
         size="large"
-        submitButtonLabel={alertRef.current === "clear" ? "clear" : "delete"}
         message={
           alertRef.current === "clear" ? (
             t("history.clearAlert.message")
@@ -115,6 +114,11 @@ export const ViewHistory = () => {
               }}
             />
           )
+        }
+        submitButtonLabel={
+          alertRef.current === "clear"
+            ? t("history.clearAlert.submit")
+            : t("history.deleteAlert.submit")
         }
         title={
           alertRef.current === "clear" ? (

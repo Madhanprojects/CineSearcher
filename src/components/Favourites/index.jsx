@@ -2,6 +2,7 @@ import Header from "components/commons/Header";
 import { t } from "i18next";
 import { NoData, Typography } from "neetoui";
 import { isEmpty } from "ramda";
+import { Trans } from "react-i18next";
 import { useStoreFavorites } from "stores/useStoreFavorites";
 
 export const Favourites = () => {
@@ -19,13 +20,22 @@ export const Favourites = () => {
         ) : (
           favoriteMovies.map(movie => (
             <div className="favoriteMovieContainer" key={movie.imdbID}>
-              <Typography style="h4" weight="bold">
+              <Typography className="truncate" style="h4" weight="bold">
                 {movie.Title}
               </Typography>
-              <Typography style="body1">
-                {movie.imdbRating !== "N/A"
-                  ? t("favourites.imdbRating", { rating: movie.imdbRating })
-                  : t("favourites.ratingNotAvailable")}
+              <Typography
+                className="whitespace-nowrap text-gray-400"
+                style="body1"
+              >
+                {movie.imdbRating !== "N/A" ? (
+                  <Trans
+                    components={{ bold: <strong /> }}
+                    i18nKey="favourites.imdbRating"
+                    values={{ rating: movie.imdbRating }}
+                  />
+                ) : (
+                  t("favourites.ratingNotAvailable")
+                )}
               </Typography>
             </div>
           ))

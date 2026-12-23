@@ -3,8 +3,8 @@ import { Typography } from "neetoui";
 import { NavLink } from "react-router-dom";
 
 const Header = () => (
-  <>
-    <div className="m-6 flex flex-row items-center gap-5">
+  <div className="sticky top-0 z-50 w-full bg-white">
+    <div className="flex flex-row items-center gap-10 p-3">
       <Typography style="h1">
         <span style={{ color: "blue", fontWeight: "bold" }}>
           {t("common.appName.cine")}
@@ -40,6 +40,6 @@ const Header = () => (
       </div>
     </div>
     <hr className="m-3" />
-  </>
+  </div>
 );
 export default Header;

@@ -36,6 +36,7 @@
       "typeLabel": "Type:",
       "movies": "Movies",
       "series": "Series",
+      "typeError": "At least one type must be selected",
       "invalidYearError": "Invalid year input"
     },
     "card": {
@@ -56,12 +57,13 @@
     },
     "deleteAlert": {
       "title": "Delete <bold>{{DeleteElementTitle}}</bold>",
-      "message": "Are you sure you want to delete <bold>{{DeleteElementTitle}}</bold> from your history?"
+      "message": "Are you sure you want to delete <bold>{{DeleteElementTitle}}</bold> from your history?",
+      "submit": "Delete"
     }
   },
   "favourites": {
     "title": "Favorites",
-    "imdbRating": "Rating: {{rating}}/10",
+    "imdbRating": "<bold>Rating</bold>: {{rating}}/10",
     "ratingNotAvailable": "Rating not available"
   },
   "notFound": {

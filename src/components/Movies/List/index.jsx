@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 
 import PageLoader from "components/commons/PageLoader";
 import { t } from "i18next";
@@ -17,6 +17,7 @@ import { MovieDetails } from "../Details";
 
 export const MoviesList = () => {
   const [openDetails, setOpenDetails] = useState(null);
+
   const { searchedValue, yearFilter, type, page, setPage } = useStoreMovies(
     useShallow(state => ({
       searchedValue: state.searchedValue,
@@ -29,24 +30,22 @@ export const MoviesList = () => {
   const debouncedSearch = useDebounce(searchedValue);
   const history = useHistory();
 
-  const moviesParams = {
-    ...(debouncedSearch && { s: debouncedSearch }),
-    ...(debouncedSearch && { page: Number(page) || 1 }),
-    ...(yearFilter && { y: yearFilter }),
-    ...(type && { type }),
-  };
-
-  useEffect(() => {
-    setPage(INITIAL_PAGE);
-  }, [yearFilter, type]);
-
-  useEffect(() => {
-    const searchParams = new URLSearchParams({
+  const moviesParams = useMemo(
+    () => ({
       ...(debouncedSearch && { s: debouncedSearch }),
       ...(debouncedSearch && { page: Number(page) || 1 }),
       ...(yearFilter && { y: yearFilter }),
       ...(type && { type }),
-    });
+    }),
+    [debouncedSearch, page, yearFilter, type]
+  );
+
+  useEffect(() => {
+    setPage(INITIAL_PAGE);
+  }, [debouncedSearch, yearFilter, type, setPage]);
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(moviesParams);
     history.replace({ search: searchParams.toString() });
   }, [history, debouncedSearch, page, type, yearFilter]);
 
@@ -63,7 +62,7 @@ export const MoviesList = () => {
         {isFetching && <PageLoader />}
         {isEmpty(moviesList) && !isFetching ? (
           <NoData
-            className="m-40 h-full w-full font-bold"
+            className="m-40 h-full w-full"
             title={t("common.noMoviesToShow")}
           />
         ) : (

@@ -23,6 +23,7 @@ export const FilterComponent = () => {
   const [year, setYear] = useState(yearFilter);
   const [yearError, setYearError] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+  const [typeError, setTypeError] = useState("");
 
   const { Menu, Divider } = Dropdown;
 
@@ -64,9 +65,15 @@ export const FilterComponent = () => {
 
   const handleCheckbox = inputType => {
     const other = inputType === "movies" ? "series" : "movies";
-    if (typeFilter[inputType] && !typeFilter[other]) return typeFilter;
+    if (typeFilter[inputType] && !typeFilter[other]) {
+      setTypeError(t("movies.filter.typeError"));
 
-    return setTypeFilter({
+      return;
+    }
+
+    setTypeError("");
+
+    setTypeFilter({
       ...typeFilter,
       [inputType]: !typeFilter[inputType],
     });
@@ -95,7 +102,7 @@ export const FilterComponent = () => {
             </button>
           </div>
           <Input
-            className="m-5"
+            className="m-3"
             error={yearError}
             id="filter-year"
             placeholder={t("movies.filter.yearPlaceholder")}
@@ -106,7 +113,7 @@ export const FilterComponent = () => {
         </div>
         <Divider />
         <div>
-          <Label className="m-4">{t("movies.filter.typeLabel")}</Label>
+          <Label className="m-2">{t("movies.filter.typeLabel")}</Label>
           <div className="flex items-center">
             <div className="m-4 flex gap-4">
               <Label htmlFor="movies">{t("movies.filter.movies")}</Label>
@@ -124,6 +131,13 @@ export const FilterComponent = () => {
                 onChange={() => handleCheckbox("series")}
               />
             </div>
+          </div>
+          <div>
+            {typeError && (
+              <div className="flex justify-center text-sm text-red-600">
+                {typeError}
+              </div>
+            )}
           </div>
         </div>
       </Menu>
