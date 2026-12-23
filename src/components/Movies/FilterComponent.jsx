@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 import { t } from "i18next";
 import { Filter, Close } from "neetoicons";
-import { Dropdown, Input, Label, Checkbox, Toastr } from "neetoui";
+import { Dropdown, Input, Label, Checkbox } from "neetoui";
 import { useStoreMovies } from "stores/useStoreMovies";
 import { useShallow } from "zustand/shallow";
 
@@ -34,11 +34,8 @@ export const FilterComponent = () => {
   useEffect(() => {
     const timerRef = setTimeout(() => {
       if (typeFilter.movies && typeFilter.series) setType(null);
-
-      if ((year !== "" && year < 1888) || year > 2026) {
-        Toastr.error(t("movies.filter.invalidYearError"), { autoClose: 1000 });
-        setYear("");
-      }
+      console.log(year);
+      if ((year !== "" && year < 1888) || year > 2026) setYear("");
 
       if (!(typeFilter.movies && typeFilter.series)) {
         setType(typeFilter.movies ? "movie" : "series");

@@ -29,16 +29,20 @@ export const MoviesList = () => {
   const [page, setPage] = useState(INITIAL_PAGE);
 
   const moviesParams = {
-    s: debouncedSearch || "batman",
-    page: Number(page) || 1,
+    s: debouncedSearch,
+    ...(debouncedSearch && { page: Number(page) || 1 }),
     ...(yearFilter && { y: yearFilter }),
     ...(type && { type }),
   };
 
   useEffect(() => {
+    setPage(INITIAL_PAGE);
+  }, [yearFilter]);
+
+  useEffect(() => {
     const searchParams = new URLSearchParams({
-      s: debouncedSearch || "batman",
-      page: Number(page) || 1,
+      ...(debouncedSearch && { s: debouncedSearch }),
+      ...(debouncedSearch && { page: Number(page) || 1 }),
       ...(yearFilter && { y: yearFilter }),
       ...(type && { type }),
     });
@@ -55,7 +59,7 @@ export const MoviesList = () => {
   return (
     <>
       {isFetching && <PageLoader />}
-      <div className="flex min-h-screen flex-row items-stretch gap-5">
+      <div className="flex min-h-screen flex-row items-center gap-5">
         {isEmpty(moviesList) ? (
           <NoData
             className="h-full w-full"
@@ -74,7 +78,7 @@ export const MoviesList = () => {
         )}
       </div>
       {totalMovies > 10 && (
-        <div className="mb-5 self-end">
+        <div className="fixed bottom-0 left-0 right-0 flex justify-start bg-white p-4 shadow-md">
           <Pagination
             count={totalMovies}
             navigate={handlePageNavigation}

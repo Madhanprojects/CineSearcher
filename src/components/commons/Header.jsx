@@ -4,7 +4,7 @@ import { NavLink } from "react-router-dom";
 
 const Header = () => (
   <>
-    <div className="m-6 flex items-center gap-10">
+    <div className="m-6 flex flex-row items-center gap-10">
       <Typography style="h1">
         <span style={{ color: "blue", fontWeight: "bold" }}>
           {t("common.appName.cine")}
@@ -13,7 +13,7 @@ const Header = () => (
           {t("common.appName.searcher")}
         </span>
       </Typography>
-      <div className="flex gap-5">
+      <div className="flex flex-1 gap-5">
         <div>
           <NavLink
             exact
