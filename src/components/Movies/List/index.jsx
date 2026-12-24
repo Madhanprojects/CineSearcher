@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 
 import PageLoader from "components/commons/PageLoader";
 import { t } from "i18next";
@@ -20,7 +20,6 @@ import { MovieDetails } from "../Details";
 
 export const MoviesList = () => {
   const [openDetails, setOpenDetails] = useState(null);
-
   const [query, setQuery] = useQueryParams({
     s: withDefault(StringParam, Default_search_para),
     page: withDefault(NumberParam, INITIAL_PAGE),
@@ -50,6 +49,22 @@ export const MoviesList = () => {
 
   const moviesList = data?.Search || [];
   const totalMovies = Number(data?.totalResults) || 0;
+
+  useEffect(() => {
+    if (isFetching) return;
+
+    if (!data?.totalResults || data?.Response === "False") {
+      setQuery({ page: INITIAL_PAGE }, "replaceIn");
+
+      return;
+    }
+
+    const totalPages = Math.ceil(Number(data.totalResults) / 10);
+
+    if (page > totalPages) {
+      setQuery({ page: INITIAL_PAGE }, "replaceIn");
+    }
+  }, [page, data, isFetching, setQuery]);
 
   return (
     <>
