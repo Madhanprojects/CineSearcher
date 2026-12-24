@@ -18,11 +18,7 @@ export const useStoreMovies = create(
         },
       })),
     setFilterYear: year => set(() => ({ yearFilter: year })),
-    setType: type =>
-      set(() => ({
-        type,
-        page: INITIAL_PAGE,
-      })),
+    setType: type => set(() => ({ type })),
     setSearchedValue: input => set(() => ({ searchedValue: input })),
   }))
 );
