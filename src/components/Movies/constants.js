@@ -12,5 +12,5 @@ export const CHECKOUT_FORM_VALIDATION_SCHEMA = yup.object().shape({
     .min(1880, "Entered year should be greater than 1880")
     .max(2026, "Entered year should be less than 2026"),
 });
-export const Default_search_para = "batman";
+export const Default_search_para = "";
 export const INITIAL_PAGE = 1;

@@ -73,6 +73,12 @@ export const FilterComponent = () => {
     }
   };
 
+  const getSelectedType = ({ movies, series }) => {
+    if (movies === series) return undefined;
+
+    return movies ? "movie" : "series";
+  };
+
   const handleCheckbox = inputType => {
     const other = inputType === "movies" ? "series" : "movies";
 
@@ -89,12 +95,7 @@ export const FilterComponent = () => {
       [inputType]: !typeFilter[inputType],
     };
 
-    const selectedType =
-      updatedFilters.movies === updatedFilters.series
-        ? undefined
-        : updatedFilters.movies
-        ? "movie"
-        : "series";
+    const selectedType = getSelectedType(updatedFilters);
 
     setQuery(
       {
