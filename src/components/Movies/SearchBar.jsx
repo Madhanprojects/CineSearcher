@@ -1,15 +1,17 @@
 import { t } from "i18next";
 import { Search } from "neetoicons";
 import { Input } from "neetoui";
-import { useStoreMovies } from "stores/useStoreMovies";
+import { useQueryParams, StringParam, withDefault } from "use-query-params";
 
 import { FilterComponent } from "./FilterComponent";
 
 export const SearchBar = () => {
-  const setSearchedValue = useStoreMovies(store => store.setSearchedValue);
-  const searchedValue = useStoreMovies(store => store.searchedValue);
+  const [query, setQuery] = useQueryParams({
+    s: withDefault(StringParam, ""),
+  });
+
   const handleSearch = event => {
-    setSearchedValue(event.target.value);
+    setQuery({ s: event.target.value, page: 1 }, "replaceIn");
   };
 
   return (
@@ -19,7 +21,7 @@ export const SearchBar = () => {
           className="w-full"
           placeholder={t("movies.searchPlaceholder")}
           prefix={<Search />}
-          value={searchedValue}
+          value={query.s}
           onChange={handleSearch}
         />
       </div>
