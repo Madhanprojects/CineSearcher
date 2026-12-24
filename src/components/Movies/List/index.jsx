@@ -1,98 +1,53 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useMemo } from "react";
 
 import PageLoader from "components/commons/PageLoader";
 import { t } from "i18next";
 import { NoData, Pagination } from "neetoui";
 import { isEmpty } from "ramda";
-import { useHistory, useLocation } from "react-router-dom";
 import { useFetchMovies } from "src/Hooks/reactQuery/useMoviesApi";
 import useDebounce from "src/Hooks/useDebounce";
-import { useStoreMovies } from "stores/useStoreMovies";
-import { useShallow } from "zustand/shallow";
+import {
+  useQueryParams,
+  StringParam,
+  NumberParam,
+  withDefault,
+} from "use-query-params";
 
 import { MovieCard } from "./Card";
 
-import { INITIAL_PAGE } from "../constants";
+import { INITIAL_PAGE, Default_search_para } from "../constants";
 import { MovieDetails } from "../Details";
 
 export const MoviesList = () => {
   const [openDetails, setOpenDetails] = useState(null);
-  const [isInitialized, setIsInitialized] = useState(false);
-  const skipInitialReset = useRef(true);
 
-  const location = useLocation();
-  const history = useHistory();
+  const [query, setQuery] = useQueryParams({
+    s: withDefault(StringParam, Default_search_para),
+    page: withDefault(NumberParam, INITIAL_PAGE),
+    y: StringParam,
+    type: StringParam,
+  });
 
-  const {
-    searchedValue,
-    yearFilter,
-    type,
-    page,
-    setPage,
-    setSearchedValue,
-    setFilterYear,
-    setType,
-  } = useStoreMovies(
-    useShallow(state => ({
-      searchedValue: state.searchedValue,
-      yearFilter: state.yearFilter,
-      type: state.type,
-      page: state.page,
-      setPage: state.setPage,
-      setSearchedValue: state.setSearchedValue,
-      setFilterYear: state.setFilterYear,
-      setType: state.setType,
-    }))
-  );
+  const { s: searchedValue, page, y: yearFilter, type } = query;
 
   const debouncedSearch = useDebounce(searchedValue);
 
   const moviesParams = useMemo(
     () => ({
       ...(debouncedSearch && { s: debouncedSearch }),
-      ...(debouncedSearch && { page: Number(page) || 1 }),
+      ...(debouncedSearch && { page }),
       ...(yearFilter && { y: yearFilter }),
       ...(type && { type }),
     }),
     [debouncedSearch, page, yearFilter, type]
   );
 
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-
-    setSearchedValue(params.get("s") || "");
-    setPage(Number(params.get("page")) || INITIAL_PAGE);
-    setFilterYear(params.get("y") || "");
-    setType(params.get("type") || "");
-    setIsInitialized(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isInitialized) return;
-
-    if (skipInitialReset.current) {
-      skipInitialReset.current = false;
-
-      return;
-    }
-
-    setPage(INITIAL_PAGE);
-  }, [searchedValue, yearFilter, type]);
-
-  useEffect(() => {
-    if (!isInitialized || debouncedSearch !== searchedValue) return;
-
-    const searchParams = new URLSearchParams(moviesParams);
-
-    history.replace({
-      search: searchParams.toString(),
-    });
-  }, [history, moviesParams, isInitialized, debouncedSearch, searchedValue]);
-
   const handlePageNavigation = nextPage => {
-    setPage(nextPage);
+    setQuery({ page: nextPage }, "replaceIn");
   };
+
   const { data, isFetching } = useFetchMovies(moviesParams);
+
   const moviesList = data?.Search || [];
   const totalMovies = Number(data?.totalResults) || 0;
 
@@ -124,16 +79,14 @@ export const MoviesList = () => {
           <Pagination
             count={totalMovies}
             navigate={handlePageNavigation}
-            pageNo={Number(page) || 1}
+            pageNo={page}
             pageSize={10}
           />
         </div>
       )}
-      <div>
-        {openDetails && (
-          <MovieDetails movie={openDetails} setOpenDetails={setOpenDetails} />
-        )}
-      </div>
+      {openDetails && (
+        <MovieDetails movie={openDetails} setOpenDetails={setOpenDetails} />
+      )}
     </>
   );
 };

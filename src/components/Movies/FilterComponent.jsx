@@ -1,70 +1,81 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { t } from "i18next";
 import { Filter, Close } from "neetoicons";
 import { Dropdown, Input, Label, Checkbox } from "neetoui";
-import { useStoreMovies } from "stores/useStoreMovies";
-import { useShallow } from "zustand/shallow";
+import {
+  useQueryParams,
+  StringParam,
+  NumberParam,
+  withDefault,
+} from "use-query-params";
 
-import { CHECKOUT_FORM_VALIDATION_SCHEMA } from "./constants";
+import { CHECKOUT_FORM_VALIDATION_SCHEMA, INITIAL_PAGE } from "./constants";
 
 export const FilterComponent = () => {
-  const { setType, setFilterYear, yearFilter, setTypeFilter, typeFilter } =
-    useStoreMovies(
-      useShallow(state => ({
-        setType: state.setType,
-        setFilterYear: state.setFilterYear,
-        yearFilter: state.yearFilter,
-        setTypeFilter: state.setTypeFilter,
-        typeFilter: state.typeFilter,
-      }))
-    );
+  const [query, setQuery] = useQueryParams({
+    y: StringParam,
+    type: StringParam,
+    page: withDefault(NumberParam, INITIAL_PAGE),
+  });
 
-  const [year, setYear] = useState(yearFilter);
+  const { y: yearFilter, type } = query;
+
+  const [year, setYear] = useState(yearFilter || "");
   const [yearError, setYearError] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [typeError, setTypeError] = useState("");
 
   const { Menu, Divider } = Dropdown;
 
+  const typeFilter = {
+    movies: type !== "series",
+    series: type !== "movie",
+  };
+
   const handleClose = () => {
-    setType(null);
-    setFilterYear(null);
+    setQuery(
+      {
+        y: undefined,
+        type: undefined,
+        page: INITIAL_PAGE,
+      },
+      "replaceIn"
+    );
+
     setYear("");
-    setTypeFilter({ movies: true, series: true });
+    setYearError("");
+    setTypeError("");
     setIsOpen(false);
   };
 
-  useEffect(() => {
-    const timerRef = setTimeout(() => {
-      if (typeFilter.movies && typeFilter.series) setType(null);
-
-      if (!(typeFilter.movies && typeFilter.series)) {
-        setType(typeFilter.movies ? "movie" : "series");
-      }
-      try {
-        const validated = CHECKOUT_FORM_VALIDATION_SCHEMA.validateSync({
-          year,
-        });
-        setFilterYear(validated.year ?? "");
-        setYearError("");
-      } catch (error) {
-        setYearError(error.message);
-      }
-    }, 1000);
-
-    return () => clearTimeout(timerRef);
-  }, [typeFilter.movies, typeFilter.series, year, setFilterYear, setType]);
-
   const handleFilterYear = event => {
-    if (!event.target.value) return setYear("");
-    const inputYear = Number(event.target.value);
+    const inputYear = event.target.value;
 
-    return setYear(inputYear);
+    setYear(inputYear);
+
+    try {
+      const validated = CHECKOUT_FORM_VALIDATION_SCHEMA.validateSync({
+        year: inputYear,
+      });
+
+      setQuery(
+        {
+          y: validated.year || undefined,
+          page: INITIAL_PAGE,
+        },
+        "replaceIn"
+      );
+
+      setYearError("");
+    } catch (error) {
+      setYearError(error.message);
+    }
   };
 
   const handleCheckbox = inputType => {
     const other = inputType === "movies" ? "series" : "movies";
+
     if (typeFilter[inputType] && !typeFilter[other]) {
       setTypeError(t("movies.filter.typeError"));
 
@@ -73,10 +84,25 @@ export const FilterComponent = () => {
 
     setTypeError("");
 
-    setTypeFilter({
+    const updatedFilters = {
       ...typeFilter,
       [inputType]: !typeFilter[inputType],
-    });
+    };
+
+    const selectedType =
+      updatedFilters.movies === updatedFilters.series
+        ? undefined
+        : updatedFilters.movies
+        ? "movie"
+        : "series";
+
+    setQuery(
+      {
+        type: selectedType,
+        page: INITIAL_PAGE,
+      },
+      "replaceIn"
+    );
   };
 
   return (
@@ -132,13 +158,11 @@ export const FilterComponent = () => {
               />
             </div>
           </div>
-          <div>
-            {typeError && (
-              <div className="flex justify-center text-sm text-red-600">
-                {typeError}
-              </div>
-            )}
-          </div>
+          {typeError && (
+            <div className="flex justify-center text-sm text-red-600">
+              {typeError}
+            </div>
+          )}
         </div>
       </Menu>
     </Dropdown>
