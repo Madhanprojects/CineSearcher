@@ -1,10 +1,10 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 
 import PageLoader from "components/commons/PageLoader";
 import { t } from "i18next";
 import { NoData, Pagination } from "neetoui";
 import { isEmpty } from "ramda";
-import { useHistory } from "react-router-dom";
+import { useHistory, useLocation } from "react-router-dom";
 import { useFetchMovies } from "src/Hooks/reactQuery/useMoviesApi";
 import useDebounce from "src/Hooks/useDebounce";
 import { useStoreMovies } from "stores/useStoreMovies";
@@ -17,18 +17,35 @@ import { MovieDetails } from "../Details";
 
 export const MoviesList = () => {
   const [openDetails, setOpenDetails] = useState(null);
+  const [isInitialized, setIsInitialized] = useState(false);
+  const skipInitialReset = useRef(true);
 
-  const { searchedValue, yearFilter, type, page, setPage } = useStoreMovies(
+  const location = useLocation();
+  const history = useHistory();
+
+  const {
+    searchedValue,
+    yearFilter,
+    type,
+    page,
+    setPage,
+    setSearchedValue,
+    setFilterYear,
+    setType,
+  } = useStoreMovies(
     useShallow(state => ({
       searchedValue: state.searchedValue,
       yearFilter: state.yearFilter,
       type: state.type,
       page: state.page,
       setPage: state.setPage,
+      setSearchedValue: state.setSearchedValue,
+      setFilterYear: state.setFilterYear,
+      setType: state.setType,
     }))
   );
+
   const debouncedSearch = useDebounce(searchedValue);
-  const history = useHistory();
 
   const moviesParams = useMemo(
     () => ({
@@ -41,13 +58,36 @@ export const MoviesList = () => {
   );
 
   useEffect(() => {
-    setPage(INITIAL_PAGE);
-  }, [debouncedSearch, yearFilter, type, setPage]);
+    const params = new URLSearchParams(location.search);
+
+    setSearchedValue(params.get("s") || "");
+    setPage(Number(params.get("page")) || INITIAL_PAGE);
+    setFilterYear(params.get("y") || "");
+    setType(params.get("type") || "");
+    setIsInitialized(true);
+  }, []);
 
   useEffect(() => {
+    if (!isInitialized) return;
+
+    if (skipInitialReset.current) {
+      skipInitialReset.current = false;
+
+      return;
+    }
+
+    setPage(INITIAL_PAGE);
+  }, [searchedValue, yearFilter, type]);
+
+  useEffect(() => {
+    if (!isInitialized || debouncedSearch !== searchedValue) return;
+
     const searchParams = new URLSearchParams(moviesParams);
-    history.replace({ search: searchParams.toString() });
-  }, [history, debouncedSearch, page, type, yearFilter, moviesParams]);
+
+    history.replace({
+      search: searchParams.toString(),
+    });
+  }, [history, moviesParams, isInitialized, debouncedSearch, searchedValue]);
 
   const handlePageNavigation = nextPage => {
     setPage(nextPage);

@@ -14,7 +14,7 @@ export const Favourites = () => {
       <div className="favoriteMoviesContainer">
         {isEmpty(favoriteMovies) ? (
           <NoData
-            className="mt-40 h-full w-full font-bold"
+            className="mt-40 h-full w-full"
             title={t("common.noMoviesToShow")}
           />
         ) : (
